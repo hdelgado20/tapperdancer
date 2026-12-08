@@ -33,7 +33,6 @@ AccessControlInfo:
   Priority                : 16
   MaxCpu                  : 0x9E
   HandleTableSize         : 0x200
-  DisableMaxCpu           : false
   FileSystemAccess:
     - DirectSdmc
   SystemCallAccess:
