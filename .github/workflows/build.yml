@@ -16,53 +16,68 @@ jobs:
         run: |
           D="${DEVKITPRO:-/opt/devkitpro}"
           if [ -f "$D/libctru/lib/libctru.a" ] && [ -f "$D/libctru/lib/libcitro2d.a" ] && \
-             [ -n "$(find "$D" -name makerom -type f | head -n 1)" ] && \
              [ -n "$(find "$D" -name 3dsxtool -type f | head -n 1)" ]; then
-            echo "Herramientas ya incluidas en la imagen; no hace falta descargar nada."
+            echo "Herramientas ya incluidas en la imagen."
             exit 0
           fi
           for i in 1 2 3; do
             if dkp-pacman -Syy --noconfirm 3ds-dev 3dstools; then
               exit 0
             fi
-            echo "Intento $i fallido (el servidor de paquetes devolvio error); reintento en 30 s..."
+            echo "Intento $i fallido; reintento en 30 s..."
             sleep 30
           done
           exit 1
 
       - name: Añadir devkitARM y herramientas al PATH
         run: |
-          echo "DEVKITPRO=$DEVKITPRO DEVKITARM=$DEVKITARM"
           echo "$DEVKITARM/bin" >> "$GITHUB_PATH"
           echo "$DEVKITPRO/tools/bin" >> "$GITHUB_PATH"
 
       - name: Compilar .3dsx y .elf
         run: make -j"$(nproc)"
 
+      - name: Reunir artefactos
+        run: |
+          mkdir -p out
+          cp "$(find . -name 'tapper-dancer.elf' -not -path './out/*' | head -n 1)" out/
+          cp "$(find . -name 'tapper-dancer.3dsx' -not -path './out/*' | head -n 1)" out/
+
+      - name: Subir compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-out
+          path: out/
+
+  cia:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-out
+          path: out
+
       - name: Instalar makerom
         run: |
-          command -v unzip >/dev/null || (apt-get update && apt-get install -y unzip)
           URL=$(curl -s https://api.github.com/repos/3DSGuy/Project_CTR/releases \
             | grep browser_download_url | grep -i makerom | grep -i ubuntu | grep -i x86_64 \
             | head -n 1 | cut -d '"' -f 4)
           echo "Descargando $URL"
           curl -L -o makerom.zip "$URL"
           unzip -o makerom.zip -d makerom-bin
-          install -m 755 "$(find makerom-bin -type f -name 'makerom*' | head -n 1)" /usr/local/bin/makerom
+          sudo install -m 755 "$(find makerom-bin -type f -name 'makerom*' | head -n 1)" /usr/local/bin/makerom
           makerom -version || true
 
       - name: Crear .cia
         run: sh build-cia.sh
-
-      - name: Reunir artefactos en la raiz
-        run: |
-          find . -name 'tapper-dancer.3dsx' -not -path './tapper-dancer.3dsx' -exec cp {} . \;
-          ls -l tapper-dancer.3dsx tapper-dancer.cia
 
       - name: Subir artefactos
         uses: actions/upload-artifact@v4
         with:
           name: tapper-dancer
           path: |
-            tapper-dancer.3dsx
+            out/tapper-dancer.3dsx
             tapper-dancer.cia
