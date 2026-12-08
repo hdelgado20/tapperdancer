@@ -12,8 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Instalar libctru, citro2d y herramientas de CIA
-        run: dkp-pacman -Sy --noconfirm 3ds-dev 3dstools
+      - name: Instalar libctru, citro2d y herramientas de CIA (con reintentos)
+        run: |
+          for i in 1 2 3 4 5; do
+            if dkp-pacman -Syy --noconfirm 3ds-dev 3dstools; then
+              exit 0
+            fi
+            echo "Intento $i fallido (el servidor de paquetes devolvio error); reintento en 30 s..."
+            sleep 30
+          done
+          exit 1
 
       - name: Añadir devkitARM y herramientas al PATH
         run: |
