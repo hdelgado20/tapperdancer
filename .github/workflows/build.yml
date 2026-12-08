@@ -39,6 +39,18 @@ jobs:
       - name: Compilar .3dsx y .elf
         run: make -j"$(nproc)"
 
+      - name: Instalar makerom
+        run: |
+          command -v unzip >/dev/null || (apt-get update && apt-get install -y unzip)
+          URL=$(curl -s https://api.github.com/repos/3DSGuy/Project_CTR/releases \
+            | grep browser_download_url | grep -i makerom | grep -i ubuntu | grep -i x86_64 \
+            | head -n 1 | cut -d '"' -f 4)
+          echo "Descargando $URL"
+          curl -L -o makerom.zip "$URL"
+          unzip -o makerom.zip -d makerom-bin
+          install -m 755 "$(find makerom-bin -type f -name 'makerom*' | head -n 1)" /usr/local/bin/makerom
+          makerom -version || true
+
       - name: Crear .cia
         run: sh build-cia.sh
 
