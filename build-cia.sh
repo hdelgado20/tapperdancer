@@ -2,7 +2,7 @@
 # Crea tapper-dancer.cia a partir del .elf que genera make.
 set -e
 D="${DEVKITPRO:-/opt/devkitpro}"
-MAKEROM=$(command -v makerom || find "$D" -name makerom -type f | head -n 1)
+MAKEROM=$(command -v makefile || find "$D" -name makerom -type f | head -n 1)
 if [ -z "$MAKEROM" ]; then
   echo "No encuentro makerom (instala el paquete 3dstools de devkitPro)." >&2
   exit 1
