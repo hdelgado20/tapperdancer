@@ -5,7 +5,8 @@ $(error "Define DEVKITPRO (usa la imagen devkitpro/devkitarm)")
 endif
 
 TARGET  := tapper-dancer
-CC      := arm-none-eabi-gcc
+DEVKITARM ?= $(DEVKITPRO)/devkitARM
+CC      := $(DEVKITARM)/bin/arm-none-eabi-gcc
 SRC     := $(wildcard source/*.c)
 OBJ     := $(SRC:.c=.o)
 ARCH    := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
