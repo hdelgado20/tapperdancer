@@ -4,7 +4,7 @@ Rhythm game for Nintendo 3DS built with libctru, citro2d and NDSP. The build pro
 
 ## English
 
-**Build on GitHub:** upload this folder to a repository, open the **Actions** tab, run the **build** workflow and download the `tapper-dancer` artifact. Local build with devkitPro: `make`, then `make cia`.
+**Build on GitHub:** upload this folder to a repository, open the **Actions** tab, run the **build** workflow and download the `tapper-dancer` artifact. Local build with devkitPro: `make`, then `sh build-cia.sh`.
 
 **Install:** copy `tapper-dancer.cia` to the `cias/` folder on the SD card and install it with FBI.
 
@@ -23,7 +23,7 @@ Convert audio with: `ffmpeg -i song.mp3 -ac 2 -ar 32000 -c:a pcm_s16le song.wav`
 
 ## Español
 
-**Compilar en GitHub:** sube esta carpeta a un repositorio, abre la pestaña **Actions**, ejecuta el workflow **build** y descarga el artefacto `tapper-dancer`. Compilación local con devkitPro: `make` y después `make cia`.
+**Compilar en GitHub:** sube esta carpeta a un repositorio, abre la pestaña **Actions**, ejecuta el workflow **build** y descarga el artefacto `tapper-dancer`. Compilación local con devkitPro: `make` y después `sh build-cia.sh`.
 
 **Instalar:** copia `tapper-dancer.cia` a la carpeta `cias/` de la SD y instálalo con FBI.
 
