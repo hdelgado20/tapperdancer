@@ -24,13 +24,18 @@ AccessControlInfo:
   MaxCpu                  : 0x9E
   HandleTableSize         : 0x200
   ServiceAccessControl:
-    - srv:
-    - fs:USER
-    - dsp::DSP
-    - hid:USER
-    - apt:U
-    - gsp::Gpu
+    - APT:U
+    - ac:u
     - cfg:u
+    - dsp::DSP
+    - fs:USER
+    - gsp::Gpu
+    - hid:USER
+    - ptm:u
+    - ndm:u
+    - soc:U
+    - csnd:SND
+    - y2r:u
 
 SystemControlInfo:
   SaveDataSize            : 0K
