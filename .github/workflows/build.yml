@@ -15,6 +15,12 @@ jobs:
       - name: Instalar libctru, citro2d y herramientas de CIA
         run: dkp-pacman -Sy --noconfirm 3ds-dev 3dstools
 
+      - name: Añadir devkitARM y herramientas al PATH
+        run: |
+          echo "DEVKITPRO=$DEVKITPRO DEVKITARM=$DEVKITARM"
+          echo "$DEVKITARM/bin" >> "$GITHUB_PATH"
+          echo "$DEVKITPRO/tools/bin" >> "$GITHUB_PATH"
+
       - name: Compilar .3dsx y .elf
         run: make -j"$(nproc)"
 
