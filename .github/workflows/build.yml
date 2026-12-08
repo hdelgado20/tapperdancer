@@ -15,10 +15,16 @@ jobs:
       - name: Instalar libctru, citro2d y herramientas de CIA
         run: dkp-pacman -Sy --noconfirm 3ds-dev 3dstools
 
-      - name: Compilar .3dsx y .cia
+      - name: Compilar .3dsx y .elf
+        run: make -j"$(nproc)"
+
+      - name: Crear .cia
+        run: sh build-cia.sh
+
+      - name: Reunir artefactos en la raiz
         run: |
-          make -j"$(nproc)"
-          make cia
+          find . -name 'tapper-dancer.3dsx' -not -path './tapper-dancer.3dsx' -exec cp {} . \;
+          ls -l tapper-dancer.3dsx tapper-dancer.cia
 
       - name: Subir artefactos
         uses: actions/upload-artifact@v4
