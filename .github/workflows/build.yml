@@ -16,7 +16,7 @@ jobs:
         run: |
           D="${DEVKITPRO:-/opt/devkitpro}"
           if [ -f "$D/libctru/lib/libctru.a" ] && [ -f "$D/libctru/lib/libcitro2d.a" ] && \
-             [ -n "$(find "$D" -name makefile -type f | head -n 1)" ] && \
+             [ -n "$(find "$D" -name makerom -type f | head -n 1)" ] && \
              [ -n "$(find "$D" -name 3dsxtool -type f | head -n 1)" ]; then
             echo "Herramientas ya incluidas en la imagen; no hace falta descargar nada."
             exit 0
