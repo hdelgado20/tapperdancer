@@ -1,0 +1,38 @@
+BasicInfo:
+  Title                   : "Tapper Dancer"
+  CompanyCode             : "00"
+  ProductCode             : "CTR-P-TAPD"
+  ContentType             : Application
+
+TitleInfo:
+  Category                : Application
+  UniqueId                : 0xDD3D5
+  Version                 : 0
+
+Option:
+  UseOnSD                 : true
+  FreeProductCode         : true
+  MediaFootPadding        : false
+  EnableCrypt             : false
+  EnableCompress          : true
+
+AccessControlInfo:
+  CoreVersion             : 2
+  IdealProcessor          : 0
+  AffinityMask            : 1
+  Priority                : 16
+  MaxCpu                  : 0x9E
+  HandleTableSize         : 0x200
+  ServiceAccessControl:
+    - srv:
+    - fs:USER
+    - dsp::DSP
+    - hid:USER
+    - apt:U
+    - gsp::Gpu
+    - cfg:u
+
+SystemControlInfo:
+  SaveDataSize            : 0K
+  RemasterVersion         : 0
+  StackSize               : 0x4000
