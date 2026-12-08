@@ -12,9 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Instalar libctru, citro2d y herramientas de CIA (con reintentos)
+      - name: Comprobar herramientas o instalarlas (con reintentos)
         run: |
-          for i in 1 2 3 4 5; do
+          D="${DEVKITPRO:-/opt/devkitpro}"
+          if [ -f "$D/libctru/lib/libctru.a" ] && [ -f "$D/libctru/lib/libcitro2d.a" ] && \
+             [ -n "$(find "$D" -name makerom -type f | head -n 1)" ] && \
+             [ -n "$(find "$D" -name 3dsxtool -type f | head -n 1)" ]; then
+            echo "Herramientas ya incluidas en la imagen; no hace falta descargar nada."
+            exit 0
+          fi
+          for i in 1 2 3; do
             if dkp-pacman -Syy --noconfirm 3ds-dev 3dstools; then
               exit 0
             fi
